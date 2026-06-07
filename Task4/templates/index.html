@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Hub</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            text-align:center;
+            padding:40px;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            background:white;
+            color:black;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.3);
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .quote-box{
+            margin-top:20px;
+            padding:20px;
+            background:#f4f4f4;
+            border-radius:10px;
+        }
+
+        ul{
+            text-align:left;
+        }
+
+        li{
+            margin-bottom:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💡 Quote Hub</h1>
+
+    <a href="/">
+        <button>Generate New Quote</button>
+    </a>
+
+    <div class="quote-box">
+        <h2>"{{ quote }}"</h2>
+        <h3>- {{ author }}</h3>
+    </div>
+
+    <hr>
+
+    <h2>📜 Quote History</h2>
+
+    <ul>
+        {% for q, a in history %}
+        <li>
+            "{{ q }}" - <b>{{ a }}</b>
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
